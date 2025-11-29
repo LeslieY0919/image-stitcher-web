@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>长图拼接 Pro (极简版)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="header">
+            <h1>拼图助手</h1>
+            <span class="badge">PRO</span>
+        </div>
+
+        <div class="merged-drop-zone" id="dropArea">
+            <div id="emptyState" class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                <span>点击或拖拽添加图片</span>
+            </div>
+            
+            <div id="imgList" class="img-list"></div>
+
+            <div id="addMoreBtn" class="add-more-btn" title="添加更多">
+                <span>+ 添加更多</span>
+            </div>
+
+            <input type="file" id="fileInput" multiple accept="image/*" style="display: none;">
+        </div>
+
+        <div class="settings-group">
+            <div class="input-wrap" data-tooltip="推荐：自动放大窄图，使两侧对齐无留白">
+                <select id="alignSelect">
+                    <option value="scale">✨ 等宽缩放 (推荐)</option>
+                    <option value="center">居中对齐 (原图)</option>
+                </select>
+            </div>
+            
+            <div class="input-wrap" data-tooltip="JPG速度快体积小；PNG无损但生成慢">
+                <select id="formatSelect">
+                    <option value="image/jpeg">JPG (极速)</option>
+                    <option value="image/png">PNG (无损)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="input-wrap" style="margin-bottom: 20px;" data-tooltip="控制最终图片的清晰度与体积">
+            <select id="scaleSelect">
+                <option value="0.75" selected>75% 高画质 (均衡推荐)</option>
+                <option value="1">100% 原画质 (存档专用)</option>
+                <option value="0.5">50% 中画质 (分享)</option>
+            </select>
+        </div>
+
+        <button class="btn-main" id="exportBtn" disabled>
+            <span>保存到本地</span>
+        </button>
+        <button class="btn-text" id="clearBtn">清空重置</button>
+    </div>
+
+    <div class="preview-area">
+        <div id="previewMask" class="preview-mask" style="display:none;">
+            <div class="mask-spinner"></div>
+            <span>预览生成中...</span>
+        </div>
+
+        <div class="scroll-container" id="scrollContainer">
+            <canvas id="previewCanvas"></canvas>
+            
+            <div id="placeholder" class="placeholder">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
+                <span>预览区域</span>
+            </div>
+        </div>
+
+        <div class="zoom-toolbar" id="zoomToolbar" style="display: none;">
+            <span style="font-size:12px; color:#666;">缩放</span>
+            <input type="range" id="zoomSlider" min="10" max="100" value="30">
+            <span id="zoomValue" style="font-size:12px; width: 36px; text-align:right;">适应</span>
+        </div>
+
+        <div class="minimap" id="minimap" style="display: none;">
+            <canvas id="miniCanvas"></canvas>
+            <div class="minimap-viewport" id="miniViewport"></div>
+        </div>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div style="font-size: 0.9rem; font-weight: 500;">处理中...</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
